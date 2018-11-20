@@ -21,11 +21,18 @@
 
 ## Spring에서의 구현법
 
-1. Spring-Data-Rest를 사용하여 HATEOAS를 지원하는 경우: 기본 지원
+1. Spring-Data-Jpa 조차 사용하지 않는 경우, Pagination은 완전히 수동으로 구현해야 한다. `Page<T>`와 같은 DTO를 직접 정의해야 한다. 다음은 DTO로 필요한 최소한의 필드이다. `SELECT COUNT`도 해야하기 때문에 `Repository`에서 구현하는 게 맞을 것 같다.
+    * `content` : `List<T>`
+    * `currentPage` : `int`
+    * `totalPage` : `int`
 
-2. Spring-Data-Rest의 일부 객체만 사용하는 경우: `PagedResources`만 활용
+2. Spring-Data-Rest를 사용하여 HATEOAS를 지원하는 경우: 기본 지원
 
-    1. Spring-Data-Jpa를 사용하는 경우 (1) : Page를 그대로 반환
+3. Spring-Data-Rest의 일부 객체만 사용하는 경우: `PagedResources`만 활용
+
+    1. Spring-Data-JPA에서는 `Pageable` 객체를 제공하는데 `page`, `size`, `sort`를 담는 DTO라고 생각하면 되고, `JpaRepository`에서 `findAll(Pageable pageable)` 메소드를 기본 지원하고 또한 `findByXXX`에도 추가 criteria로 사용할 수 있으므로, 사용하는 것이 매우 유리하다.
+
+    2. Spring-Data-Jpa를 사용하는 경우 (1) : Page를 그대로 반환
         
         아래는 Controller 예시이다.
 
@@ -75,7 +82,7 @@
         }
         ```
 
-    2. Spring-Data-Jpa를 사용하는 경우 (2): PagedResource 반환 (메타데이터를 직접 생성)
+    3. Spring-Data-Jpa를 사용하는 경우 (2): PagedResource 반환 (메타데이터를 직접 생성)
 
         아래는 Controller 예제 코드이다.
 
@@ -122,7 +129,3 @@
             }
         }
         ```
-    3. Mybatis 등의 기술을 사용하는 경우, `Page<T>`와 같은 DTO를 직접 정의하는 방법도 있지만, 소개하지 않겠음.
-        * `content` : `List<T>`
-        * `currentPage` : `int`
-        * `totalPage` : `int`
