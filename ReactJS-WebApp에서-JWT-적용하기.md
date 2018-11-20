@@ -165,4 +165,28 @@
 
 ### 요청 전 검증
 
-1. `Axios의 Interceptor`를 통해 `Request` 전에 token을 검증하고, 만약 invalid한 토큰인 경우 refresh 과정을 수행한다.
+1. [Axios의 Interceptor](https://github.com/axios/axios#interceptors)를 통해 `Request` 전에 token을 검증하고, 만약 invalid한 토큰인 경우 refresh 과정을 수행한다.
+
+2. Interceptor는 Request / Response 전후에 실행되는 것으로 각각 등록할 수 있는데, (아마 개수는 상관 없을 듯) 양식은 아래와 같다.
+
+    ```js
+    // Request 인터셉터 등록
+    axios.interceptors.request.use(config => {
+        // Request 보내기 전에 수행됨
+        return config;
+      }, error => {
+        // Request 수행 중 오류 발생 시 수행됨
+        return Promise.reject(error);
+      }
+    );
+
+    // Response 인터셉터 등록
+    axios.interceptors.response.use(function (response) {
+        // 정상적인 Response가 도착한 이후 수행됨
+        return response;
+      }, function (error) {
+        // Response가 Error인 경우 수행됨
+        return Promise.reject(error);
+      }
+    );
+    ```
