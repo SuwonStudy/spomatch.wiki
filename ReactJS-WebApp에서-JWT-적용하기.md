@@ -59,7 +59,7 @@
 ### 접속 시 검증
 
 1. `Redux Store`를 초기화할 때(새 탭을 여는 등의 행위를 하는 경우, `index.js`가 시작되므로 그 곳에서 수행) `localstorage` 등에서 값을 가져와 유효성을 확인해 로그인 여부를 결정해야 한다.
-2. 아래는 `redux-session` 라이브러리를 활용해 구현한 예제이다.
+2. 아래는 `redux-react-session` 라이브러리를 활용해 구현한 예제이다.
 
     ```js
     const store = createStore(...);
@@ -173,6 +173,8 @@
     // Request 인터셉터 등록
     axios.interceptors.request.use(config => {
         // Request 보내기 전에 수행됨
+        // config 자체에는 request의 정보가 다 들어있음. url, headers, data 등
+        // 여기서 token을 체크하려면 Redux를 직접 
         return config;
       }, error => {
         // Request 수행 중 오류 발생 시 수행됨
