@@ -121,7 +121,7 @@
                 .then(() => { console.log('saveUser succeded'); return true; })
                 .catch(() => false);
             });
-        }).catch(() => return false);
+        }).catch(() => false);
     };
 
     const tryRefresh = refreshToken => {
