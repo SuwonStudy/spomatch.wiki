@@ -27,7 +27,7 @@
 
     1. Spring-Data-Jpa를 사용하는 경우 (1) : Page를 그대로 반환
         
-        결과는 아래처럼 반환된다.
+        아래는 Controller 예시이다.
 
         ```java
         @GetMapping
@@ -36,7 +36,7 @@
         }
         ```
 
-        결과는 아래처럼 반환된다.
+        JSON 응답은 아래와 같다.
 
         ```js
         {
@@ -77,6 +77,8 @@
 
     2. Spring-Data-Jpa를 사용하는 경우 (2): PagedResource 반환 (메타데이터를 직접 생성)
 
+        아래는 Controller 예제 코드이다.
+
         ```java
         @GetMapping
         public PagedResources<User> getPagedList(@PageableDefault Pageable page) {
@@ -92,7 +94,7 @@
         }
         ```
 
-        다만 이때는 `_embedded`라는 key 내에 포함되어 전송되는 듯 하다.
+        JSON 응답은 아래와 같다. 다만 이때는 `_embedded`라는 key 내에 포함되어 전송되는 듯 하다.
 
         ```js
         {
