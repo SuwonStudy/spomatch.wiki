@@ -1,8 +1,6 @@
 # ReactJS WebApp에서 JWT 적용하기
 
 * 이 글은 발행된 토큰을 Authentication 서버에서 blacklist하는(만료시키는) 기능이 없음을 가정으로 함.
-* 
-
 
 ## 목차
 * [JWT의 Lifecycle 및 소개](#jwt의-lifecycle-및-소개)
