@@ -21,3 +21,6 @@ Promise의 상태에 따라 자동으로 `이름_PENDING`, `이름_FULFILLED`, `
 ## 로딩 바 자동 구현의 원리
 
 [react-redux-loading-bar](https://github.com/mironov/react-redux-loading-bar) 라이브러리가 Redux-Promise-Middleware 사용 시 자동 수행 기능을 제공하기 때문
+
+## 바로 실행 가능한 온라인 예제와 소스 코드
+https://codesandbox.io/s/kxmy71yrj7
